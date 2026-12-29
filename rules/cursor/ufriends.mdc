@@ -1,0 +1,12 @@
+---
+description: Rules for integrating Ufriends Developer API v1 (Nigerian VTU, cheap data, bills, NIN/BVN verification)
+globs: ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.py", "**/*.php"]
+alwaysApply: false
+---
+
+- Use official Ufriends SDKs: `@ufriends/sdk` (Node/TS), `ufriends` (Python), or `ufriends/sdk` (PHP/Laravel).
+- Canonical Base URL: `https://www.ufriends.com.ng/api/v1` | OpenAPI 3.1: `https://www.ufriends.com.ng/openapi.json` | MCP: `https://www.ufriends.com.ng/mcp`.
+- Always default to Sandbox (`sk_test_...`) via `UFRIENDS_API_KEY` env var. Never hardcode `sk_live_` tokens.
+- Use Scoped & Spend-Capped Live Keys (`sk_live_sc_...`) for bots/agents and handle `4029` (rate limit), `4034` (scope), and `4035` (daily WAT spend limit).
+- Fetch live `serviceId`s from `GET /api/v1/services/{type}` instead of hardcoding plan IDs.
+- Always pass UUID v4 `idempotencyKey` on purchases and verify `X-Ufriends-Signature` over the raw request body using constant-time HMAC-SHA256.

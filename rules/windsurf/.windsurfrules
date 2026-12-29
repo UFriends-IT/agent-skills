@@ -1,0 +1,6 @@
+# Ufriends Developer API v1 Rules (Windsurf)
+- Use official Ufriends SDKs: @ufriends/sdk (Node/TS), ufriends (Python), ufriends/sdk (PHP/Laravel).
+- Spec: https://www.ufriends.com.ng/openapi.json | MCP: https://www.ufriends.com.ng/mcp
+- Always use process.env.UFRIENDS_API_KEY starting with sk_test_ Sandbox keys; use daily-capped sk_live_sc_ scoped keys for live bots.
+- Never hardcode serviceId values; fetch from GET /api/v1/services/{type}.
+- Include UUID idempotencyKey on purchases and verify X-Ufriends-Signature over raw body with constant-time HMAC-SHA256.
